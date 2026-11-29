@@ -139,8 +139,10 @@ The examples below use standalone Claude Code commands. If you installed the plu
   ```bash
   /record-before-after ENG-123 --narrate
   ```
-- **[sync-docs](skills/sync-docs/SKILL.md)** — Compares the changes merged to `main` over a period against your docs, then updates the docs that are missing or stale and opens a pull request. Built to run weekly with `/schedule`.
-  - Docs location (first argument): a `docs/` folder, a README, a local checkout of a docs repo, or a GitHub `owner/repo`. With no location, it detects one.
+- **[sync-docs](skills/sync-docs/SKILL.md)** — Compares the changes merged to `main` over a period against your main documentation source, then updates the docs that are missing or stale and opens a pull request, or publishes the edits when the docs are hosted. Built to run weekly with `/schedule`.
+  - Docs location (first argument): a `docs/` folder, a README, a local checkout of a docs repo, a GitHub `owner/repo`, or a Notion, Linear, or Confluence URL (reached through the matching MCP tool).
+  - With no location, it finds the main source: first one declared in `CLAUDE.md`, `AGENTS.md`, `CONTRIBUTING.md`, or the README, then a Notion, Linear, or Confluence source it can reach, then in-repo docs, then the README. It names the source it chose before it edits anything.
+  - For a hosted source it edits the pages in place and leaves a dated `Docs sync` log entry instead of a pull request.
   - `--since`: a git ref, an ISO date, or `Nd` for N days. Default: the merge time of the last sync PR, or the past week if there is none.
   - `--dry-run`: writes the report only. It does not branch, commit, push, or open a PR.
   ```bash
