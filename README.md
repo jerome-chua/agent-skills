@@ -1,6 +1,6 @@
 # agent-skills
 
-A personal marketplace of 17 [Claude Code](https://claude.com/claude-code) skills. Individual skills are also available through the [skills CLI](https://github.com/vercel-labs/skills).
+A personal marketplace of 19 [Claude Code](https://claude.com/claude-code) skills. Individual skills are also available through the [skills CLI](https://github.com/vercel-labs/skills).
 
 ## Skills
 
@@ -48,6 +48,15 @@ The examples below use standalone Claude Code commands. If you installed the plu
 - **[grill-me](skills/grill-me/SKILL.md)** — Shortcut that starts a `/grilling` session.
   ```bash
   /grill-me
+  ```
+- **[grill-with-ui](skills/grill-with-ui/SKILL.md)** — Runs the grilling interview on a local browser page instead of the terminal. (By [jasonku09](https://github.com/jasonku09), copied from [jasonku09/grill-with-ui](https://github.com/jasonku09/grill-with-ui), MIT licensed. See the [notice](skills/grill-with-ui/NOTICE.md) for the copied version.)
+  - Shows each question as a card with lettered options, a recommendation, and a rating of each option on user experience, correctness, risk, and cost.
+  - Asks up to three independent questions per round. You answer in any order, discuss one question in its own thread, then send all your answers together.
+  - Can draw the design so far as an HTML prototype or a diagram in Excalidraw's hand-drawn font style, and writes a design doc to `docs/` when you finish.
+  - Needs Node.js 20 or later. Session state is saved in `~/.grill-with-ui/`, outside the repository. `/grill-with-ui resume` continues an unfinished session.
+  - Input: the topic to grill. See the skill's [README](skills/grill-with-ui/README.md) for the page and the server commands.
+  ```bash
+  /grill-with-ui offline sync for the mobile app
   ```
 
 ### Spec Creation
@@ -226,6 +235,7 @@ agent-skills/
 │   ├── explain-diff/
 │   ├── explain-simply/
 │   ├── grill-me/
+│   ├── grill-with-ui/
 │   ├── grilling/
 │   ├── handoff/
 │   ├── max-words/
