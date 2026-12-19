@@ -1,6 +1,6 @@
 # agent-skills
 
-A personal marketplace of 19 [Claude Code](https://claude.com/claude-code) skills. Individual skills are also available through the [skills CLI](https://github.com/vercel-labs/skills).
+A personal marketplace of 20 [Claude Code](https://claude.com/claude-code) skills. Individual skills are also available through the [skills CLI](https://github.com/vercel-labs/skills).
 
 ## Skills
 
@@ -130,6 +130,19 @@ The examples below use standalone Claude Code commands. If you installed the plu
   /pm-commit
   ```
 
+### Anti-slop
+
+- **[anti-slop-frontend](skills/anti-slop-frontend/SKILL.md)** — Designs websites and new pages that look designed, not AI-generated. Frontend only. (This is [Hallmark](https://github.com/nutlope/hallmark) by [Hassan El Mghari](https://github.com/Nutlope), copied under a new name, MIT licensed. See the [notice](skills/anti-slop-frontend/NOTICE.md) for the copied version and the changes.)
+  - Input: a prompt for a new page or site. `redesign <path>` redesigns an existing page and keeps its content and wiring. `audit <path>` writes a report and changes nothing.
+  - Reads the project first, asks once about the material, audience, use, and tone, then picks a design direction from about 50 themes, so that consecutive builds do not look the same.
+  - Applies a set of rules that cannot be waived: no purple-to-blue gradients, no card inside a card, no emoji icons, no invented metrics, testimonials, or logos, and every colour and font through a `:root` token.
+  - Checks the result with its own linter on the rendered page. Needs Node.js 18 or later. The browser checks also need `puppeteer-core` and Chrome.
+  - Claude starts this skill on its own when you ask it to build or design a new page. It does not change an existing design unless you name the skill.
+  - Still calls itself Hallmark in its output, and saves its working files in `.hallmark/` in your project.
+  ```bash
+  /anti-slop-frontend landing page for a bike repair shop
+  ```
+
 ### Documentation
 
 - **[system-design](skills/system-design/SKILL.md)** — Makes a self-contained HTML system design document with Excalidraw-style diagrams.
@@ -229,6 +242,9 @@ agent-skills/
 │   └── plugin.json          # plugin: agent-skills
 ├── skills/
 │   ├── add-logging/
+│   ├── anti-slop-frontend/
+│   │   ├── references/
+│   │   └── scripts/
 │   ├── best-practices/
 │   ├── clean-code/
 │   ├── execute-with-pre-and-post/
